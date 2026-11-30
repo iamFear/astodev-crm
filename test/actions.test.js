@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { patchFor, moveToPatch, undoPatchFor, applyPatch, addDays } from '../src/ui/actions.js';
+import { patchFor, moveToPatch, undoPatchFor, applyPatch, addDays, msg2Key } from '../src/ui/actions.js';
 
 // Misma conversión que src/data.js toRow para fechas.
 function dbRow(p) {
@@ -49,5 +49,15 @@ for (const est of ['por_contactar', 'contactado', 'respondio', 'diagnostico', 'l
   const undo = undoPatchFor({ id: 'c', estado: 'por_contactar' }, { estado: 'contactado', ultimo_contacto: T, proximo_seguimiento: T });
   assert.equal(dbRow(undo).ultimo_contacto, null);
   assert.equal(dbRow(undo).proximo_seguimiento, null);
+}
+// msg2Key: plantilla según segmento y web
+{
+  const tpl = { msg2_salud: 'a', msg2_salud_sinweb: 'b', msg2_arq: 'c' };
+  assert.equal(msg2Key({ segmento: 'salud_estetica', web: '' }, tpl), 'msg2_salud_sinweb');
+  assert.equal(msg2Key({ segmento: 'salud_estetica', web: '  ' }, tpl), 'msg2_salud_sinweb');
+  assert.equal(msg2Key({ segmento: 'salud_estetica' }, tpl), 'msg2_salud_sinweb');
+  assert.equal(msg2Key({ segmento: 'salud_estetica', web: 'https://x.co' }, tpl), 'msg2_salud');
+  assert.equal(msg2Key({ segmento: 'salud_estetica', web: '' }, { msg2_salud: 'a', msg2_salud_sinweb: ' ' }), 'msg2_salud');
+  assert.equal(msg2Key({ segmento: 'arquitectura_ingenieria', web: '' }, tpl), 'msg2_arq');
 }
 console.log('actions: ok');

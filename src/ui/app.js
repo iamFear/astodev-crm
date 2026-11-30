@@ -15,6 +15,7 @@ export function startApp() {
   var DEFAULT_TPL = {
     msg1: 'Hola, buenos días. ¿Este es el WhatsApp de {nombre}?',
     msg2_salud: 'Gracias. Soy Daniel, de Astodev, en Medellín. Ayudamos a clínicas a que ningún paciente que escribe se quede sin respuesta.\n\nVi que {observacion} Les quería hacer una pregunta corta: cuando alguien nuevo escribe fuera de horario o en un momento de mucho trabajo, ¿cuánto suelen tardar en responderle?',
+    msg2_salud_sinweb: '¡Gracias! 🙌 Soy Daniel, de Astodev, aquí en Medellín.\n\nVi que {observacion} Si nadie alcanza a responder a tiempo, ese paciente se va a otra clínica.\n\nPara eso hacemos dos cosas:\n🌐 Una web conectada a su perfil de Google, donde el paciente ve sus tratamientos y agenda.\n🤖 Un asistente de IA en WhatsApp que responde al instante, incluso fuera de horario, y les avisa de cada paciente nuevo.\n\nUna pregunta corta: hoy, cuando alguien nuevo escribe fuera de horario o en plena consulta, ¿cuánto suelen tardar en responderle? ⏱️',
     msg2_arq: 'Mucho gusto, soy Daniel, de Astodev, en Medellín. Ayudamos a empresas a conseguir clientes a través de su web y su perfil de Google.\n\nVi que {observacion} ¿Hoy tienen alguna forma de saber cuántos clientes les llegan por la web o por Google?',
     seguimiento: 'Hola de nuevo. Les escribo solo para saber si vieron mi pregunta. Si no es el momento, me dicen sin problema.',
     cierre: 'Entiendo que debe ser una época de mucho trabajo. Les dejo mi contacto por si más adelante quieren revisar cómo atienden a quienes les escriben. ¡Éxitos!'
@@ -22,6 +23,7 @@ export function startApp() {
   var TPL_META = [
     ['msg1', 'Mensaje 1 (saludo)'],
     ['msg2_salud', 'Mensaje 2, salud y estética'],
+    ['msg2_salud_sinweb', 'Mensaje 2, salud sin web'],
     ['msg2_arq', 'Mensaje 2, arquitectura e ingeniería'],
     ['seguimiento', 'Seguimiento'],
     ['cierre', 'Cierre']
@@ -114,7 +116,6 @@ export function startApp() {
     if (!o) s = s.replace(/Vi que \{observacion\}\s*/g, '');
     return s.replace(/\{nombre\}/g, function () { return l.nombre || ''; }).replace(/\{observacion\}/g, function () { return o; });
   }
-  function msg2Key(l) { return l.segmento === 'salud_estetica' ? 'msg2_salud' : 'msg2_arq'; }
   function waText(l) {
     if (l.estado === 'por_contactar') return fillTpl(S.tpl.msg1, l);
     if (l.estado === 'contactado') return fillTpl(S.tpl.seguimiento, l);
@@ -678,7 +679,7 @@ export function startApp() {
       body.appendChild(links);
       var cp = h('div', { class: 'dsec' }, h('h3', { text: 'Copiar mensaje' }), h('div', { class: 'actions flush' },
         h('button', { class: 'btn sm', id: 'cp-msg1', type: 'button', 'data-copy': 'msg1', text: 'Mensaje 1' }),
-        h('button', { class: 'btn sm', id: 'cp-msg2', type: 'button', 'data-copy': msg2Key(l), text: 'Mensaje 2' }),
+        h('button', { class: 'btn sm', id: 'cp-msg2', type: 'button', 'data-copy': A.msg2Key(l, S.tpl), text: 'Mensaje 2' }),
         h('button', { class: 'btn sm', id: 'cp-seg', type: 'button', 'data-copy': 'seguimiento', text: 'Seguimiento' }),
         h('button', { class: 'btn sm', id: 'cp-cierre', type: 'button', 'data-copy': 'cierre', text: 'Cierre' })));
       body.appendChild(cp);
@@ -815,7 +816,7 @@ export function startApp() {
     if (act === 'new') { openDrawer('new'); return; }
     if (!l) return;
     if (act === 'open') openDrawer('lead', id);
-    else if (act === 'copy-m2') copyText(fillTpl(S.tpl[msg2Key(l)], l), 'Mensaje 2 copiado');
+    else if (act === 'copy-m2') copyText(fillTpl(S.tpl[A.msg2Key(l, S.tpl)], l), 'Mensaje 2 copiado');
     else if (act === 'cerrar') {
       copyText(fillTpl(S.tpl.cierre, l), 'Mensaje de cierre copiado. Lead descartado.');
       saveLead(id, patchFor('descartar', l)).catch(function (er) { toast(failMsg(er), { err: true }); });

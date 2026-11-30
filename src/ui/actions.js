@@ -48,3 +48,10 @@ export function applyPatch(l, patch) {
   Object.keys(patch).forEach(function (k) { o[k] = patch[k]; });
   return o;
 }
+
+// Plantilla de mensaje 2: salud sin web usa msg2_salud_sinweb (si tiene texto), salud msg2_salud, el resto msg2_arq.
+export function msg2Key(l, tpl) {
+  if (l.segmento !== 'salud_estetica') return 'msg2_arq';
+  if (!String(l.web || '').trim() && tpl && String(tpl.msg2_salud_sinweb || '').trim()) return 'msg2_salud_sinweb';
+  return 'msg2_salud';
+}
