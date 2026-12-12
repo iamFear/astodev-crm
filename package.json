@@ -3,12 +3,17 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node test/actions.test.js"
+    "test": "node test/actions.test.js && node --test test/mcp.test.js",
+    "mcp": "node mcp/server.js",
+    "mcp:setup": "node mcp/setup.js",
+    "mcp:check": "node mcp/check.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.119.2"

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "astodev-crm": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["mcp/server.js"]
+    }
+  }
+}

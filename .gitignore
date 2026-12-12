@@ -6,3 +6,5 @@ dist
 supabase/seed.local.sql
 .DS_Store
 .vercel
+!.env.mcp.example
+/.codex/config.toml
